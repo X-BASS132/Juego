@@ -1,0 +1,154 @@
+<!-- ... existing code ... -->
+          <div class="text-[#4cc9f0] flex items-center justify-center gap-1.5">
+            <span class="inline-block w-3 h-3 bg-[#f4a261] border-2 border-[#070a10]"></span>
+            <span>CÁPSULAS x<span id="hud-coins">00</span></span>
+          </div>
+          <div id="hud-mode-pill" class="mt-1 px-2.5 py-0.5 bg-[#0e131f] border-2 border-[#4cc9f0] text-[9px] sm:text-xs text-[#4cc9f0]">
+            PLANO: 2D ORTO
+          </div>
+        </div>
+<!-- ... existing code ... -->
+          <div id="level-selector-list" class="space-y-2 text-[10px] sm:text-xs">
+            <button type="button" data-level="0" class="level-choice w-full text-left px-3 py-2 bg-[#264653] border-2 border-[#4cc9f0] text-white flex items-center justify-between cursor-pointer">
+              <span>▶ 01-A PROYECCIÓN Y GRAVEDAD</span>
+              <span class="text-[#4cc9f0]">2D/3D</span>
+            </button>
+            <button type="button" data-level="1" class="level-choice w-full text-left px-3 py-2 bg-[#161e2e] hover:bg-[#1f2a40] border-2 border-transparent text-gray-300 flex items-center justify-between cursor-pointer">
+              <span>&nbsp;&nbsp;01-B RAMPAS E INERCIA</span>
+              <span class="text-[#f4a261]">VECTOR</span>
+            </button>
+            <button type="button" data-level="2" class="level-choice w-full text-left px-3 py-2 bg-[#161e2e] hover:bg-[#1f2a40] border-2 border-transparent text-gray-300 flex items-center justify-between cursor-pointer">
+              <span>&nbsp;&nbsp;01-C RESORTES ELÁSTICOS</span>
+              <span class="text-[#52b788]">HOOKE</span>
+            </button>
+            <button type="button" data-level="3" class="level-choice w-full text-left px-3 py-2 bg-[#161e2e] hover:bg-[#1f2a40] border-2 border-transparent text-gray-300 flex items-center justify-between cursor-pointer">
+              <span>&nbsp;&nbsp;01-D MASA Y EMPUJE</span>
+              <span class="text-[#e9c46a]">FUERZA</span>
+            </button>
+            <button type="button" data-level="4" class="level-choice w-full text-left px-3 py-2 bg-[#161e2e] hover:bg-[#1f2a40] border-2 border-transparent text-gray-300 flex items-center justify-between cursor-pointer">
+              <span>&nbsp;&nbsp;01-E BAJA FRICCIÓN</span>
+              <span class="text-[#e76f51]">INERCIA</span>
+            </button>
+          </div>
+<!-- ... existing code ... -->
+          <div class="mt-4 flex justify-around text-[10px] sm:text-xs text-white">
+            <div>BONUS: <span id="clear-bonus" class="text-[#f4a261]">+1000</span></div>
+            <div>CÁPSULAS: <span id="clear-coins" class="text-[#4cc9f0]">00</span></div>
+          </div>
+<!-- ... existing code ... -->
+        platforms: [
+          { x: 0, y: 450, w: 230, h: 90, type: 'deck', z: 0 },
+          // Bobina de pulso cinético (libera una cápsula al impactar desde abajo)
+          { x: 145, y: 310, w: 36, h: 36, type: 'coil', z: 0, hasOrb: true },
+          // Pasarela en plano fondo (z=-1)
+          { x: 265, y: 390, w: 120, h: 26, type: 'beam', z: -1 },
+          // Pasarela en plano frontal (z=1)
+          { x: 430, y: 335, w: 120, h: 26, type: 'beam', z: 1 },
+          // Pilastra estabilizadora en plano fondo (z=-1)
+          { x: 595, y: 360, w: 56, h: 90, type: 'strut', z: -1 },
+          { x: 700, y: 450, w: 260, h: 90, type: 'deck', z: 0 }
+        ],
+<!-- ... existing code ... -->
+        platforms: [
+          { x: 0, y: 450, w: 450, h: 90, type: 'deck', z: 0 },
+          { x: 375, y: 315, w: 62, h: 135, type: 'strut', z: 0 },
+          { x: 515, y: 315, w: 140, h: 26, type: 'beam', z: 1 },
+          { x: 710, y: 450, w: 250, h: 90, type: 'deck', z: 0 }
+        ],
+<!-- ... existing code ... -->
+              plat.bumpOffset = -8;
+              if (plat.type === 'coil' && plat.hasOrb) {
+                plat.hasOrb = false;
+                plat.type = 'coil_used';
+                spawnOrbPop(plat.x + plat.w / 2, plat.y - 16);
+              } else {
+                sfx.playBump();
+              }
+            }
+          }
+        }
+<!-- ... existing code ... -->
+      } else if (plat.type === 'coil' || plat.type === 'coil_used') {
+        // Bobina de carga cinética (no es bloque de interrogación)
+        ctx.fillStyle = plat.type === 'coil' ? '#f4a261' : '#3a4763';
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = '#070a10';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(x, y, w, h);
+        // Anillos inductivos horizontales
+        ctx.fillStyle = plat.type === 'coil' ? '#ffe8d6' : '#566587';
+        ctx.fillRect(x + 6, y + 8, w - 12, 4);
+        ctx.fillRect(x + 6, y + 16, w - 12, 4);
+        ctx.fillRect(x + 6, y + 24, w - 12, 4);
+      } else if (plat.type === 'strut') {
+        // Puntal geométrico industrial con núcleo ámbar
+        ctx.fillStyle = '#3d5a80';
+        ctx.fillRect(x + 4, y + 18, w - 8, h - 18);
+        ctx.fillStyle = '#4cc9f0';
+        ctx.fillRect(x + w / 2 - 4, y + 24, 8, h - 32);
+        ctx.fillStyle = '#264653';
+        ctx.fillRect(x, y, w, 20);
+        ctx.strokeStyle = '#070a10';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(x, y, w, 20);
+        ctx.strokeRect(x + 4, y + 20, w - 8, h - 20);
+      } else if (plat.type === 'cryo') {
+<!-- ... existing code ... -->
+    function drawGoalPortal(gx, groundY) {
+      // Compuerta de extracción física original (sin mástil ni bandera)
+      ctx.fillStyle = '#1f293d';
+      ctx.fillRect(gx - 8, groundY - 92, 48, 92);
+      ctx.strokeStyle = '#070a10';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(gx - 8, groundY - 92, 48, 92);
+
+      // Campo de extracción cian con líneas horizontales
+      ctx.fillStyle = '#1b3b4b';
+      ctx.fillRect(gx, groundY - 82, 32, 82);
+      ctx.fillStyle = '#4cc9f0';
+      for (let ly = groundY - 76; ly < groundY - 8; ly += 14) {
+        ctx.fillRect(gx + 5, ly, 22, 4);
+      }
+
+      // Sensor superior de acoplamiento
+      ctx.fillStyle = '#f4a261';
+      ctx.fillRect(gx + 6, groundY - 104, 20, 10);
+      ctx.strokeRect(gx + 6, groundY - 104, 20, 10);
+    }
+
+    function drawArcadeUnit(p) {
+      // Dron / vehículo cinético pixelado original
+      ctx.save();
+      const centerX = p.x + p.w / 2;
+      ctx.translate(centerX, p.y);
+      ctx.scale(p.facing, 1);
+
+      const x = -p.w / 2;
+      // Rotor / emisor superior
+      ctx.fillStyle = '#4cc9f0';
+      ctx.fillRect(x + 6, 0, 16, 4);
+      ctx.fillStyle = '#f4a261';
+      ctx.fillRect(x + 12, 4, 4, 4);
+
+      // Chasis angular
+      ctx.fillStyle = '#d8dee9';
+      ctx.fillRect(x + 3, 8, 22, 11);
+      // Visor óptico
+      ctx.fillStyle = '#e76f51';
+      ctx.fillRect(x + 14, 11, 9, 5);
+
+      // Núcleo inferior
+      ctx.fillStyle = '#3d5a80';
+      ctx.fillRect(x + 5, 19, 18, 8);
+      ctx.fillStyle = '#52b788';
+      ctx.fillRect(x + 10, 21, 8, 4);
+
+      // Tren de aterrizaje / patas articuladas
+      const step = Math.sin(p.walkFrame) * 4;
+      ctx.fillStyle = '#a8dadc';
+      ctx.fillRect(x + 5, 27, 6, 9 + (p.onGround ? step : -2));
+      ctx.fillRect(x + 17, 27, 6, 9 - (p.onGround ? step : 2));
+
+      ctx.restore();
+    }
+<!-- ... existing code ... -->
